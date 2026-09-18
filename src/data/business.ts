@@ -197,6 +197,13 @@ export const CTA = {
   secondary: { href: business.phone.href, label: `Call ${business.phone.display}` },
 } as const;
 
-/** Set for the deployed preview; used for canonicals, OG and the sitemap. */
+/**
+ * Absolute base URL — canonicals, Open Graph and the sitemap.
+ *
+ * The fallback is the Blair-controlled preview this demo is deployed to. At
+ * launch this is set to the practice's own domain via NEXT_PUBLIC_SITE_URL,
+ * once that domain is confirmed as theirs.
+ */
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://cactus-chiropractic-demo.netlify.app";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://cactus-chiropractic-demo-emmanuel-nanandoums-projects.vercel.app";
