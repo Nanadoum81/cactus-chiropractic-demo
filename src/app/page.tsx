@@ -87,7 +87,8 @@ export default function HomePage() {
                 <h3 className="font-display text-xl text-ink">You are told what is happening</h3>
                 <p className="mt-3 text-ink-soft">
                   Before anything is done, she explains what she found and what she
-                  would suggest. Questions are expected, not tolerated.
+                  would suggest. Questions are welcome at any point — most people
+                  have several.
                 </p>
               </div>
               <div>
