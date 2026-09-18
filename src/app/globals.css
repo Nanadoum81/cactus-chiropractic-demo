@@ -1,26 +1,192 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Cactus Chiropractic — design system.
+
+  The brief: calm, established, human, clinically credible, and not a hospital.
+  The name already carries the Southwest reference, so the palette does the
+  work quietly — warm paper, deep ink, a single clay accent borrowed from adobe
+  rather than from a cactus, and a muted sage used sparingly for rule lines and
+  quiet surfaces. No gradients, no glass, no floating shapes.
+*/
+
+@theme {
+  --color-paper: #f6f2ec;
+  --color-paper-deep: #ece5da;
+  --color-paper-warm: #fbf9f5;
+  --color-ink: #1b1a17;
+  --color-ink-soft: #4b463e;
+  /* Darkened from #6d675d so the muted text clears 4.5:1 on every surface in
+     this palette, not just on the lightest one. */
+  --color-ink-faint: #665f55;
+  --color-clay: #8a4a2b;
+  --color-clay-deep: #6e3a21;
+  --color-clay-wash: #f0e2d8;
+  --color-sage: #4f5f52;
+  --color-sage-wash: #e3e7e0;
+  --color-rule: #ddd4c6;
+
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* A visible, high-contrast focus ring everywhere, not just on links. */
+  :focus-visible {
+    outline: 2px solid var(--color-clay-deep);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-clay-wash);
+    color: var(--color-clay-deep);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Measure control for editorial body copy. */
+  .prose-measure {
+    max-width: 34rem;
+  }
+  .prose-measure-wide {
+    max-width: 44rem;
+  }
+
+  /* The small caps label used to open sections. Typography instead of icons. */
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-clay-deep);
+  }
+
+  .rule {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  /* Standalone links — the ones that stand on their own rather than sitting
+     inside a sentence. On a touch screen they get a full 44px target; on a
+     mouse-driven screen they keep the tighter typographic rhythm. */
+  .tap-link {
+    display: inline-flex;
+    align-items: center;
+  }
+  @media (pointer: coarse) {
+    .tap-link {
+      min-height: 2.75rem;
+    }
+  }
+
+  /* Buttons. Two of them, total, in the whole site. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border-radius: 2px;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+
+  .btn-primary {
+    background: var(--color-clay-deep);
+    color: var(--color-paper-warm);
+  }
+  .btn-primary:hover {
+    background: var(--color-ink);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    background: var(--color-ink);
+    color: var(--color-paper-warm);
+  }
+
+  /* Form controls share one treatment — underlined fields, not boxes. */
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-rule);
+    padding: 0.625rem 0.125rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 160ms ease;
+  }
+  .field:hover {
+    border-color: var(--color-ink-faint);
+  }
+  .field:focus {
+    border-color: var(--color-clay-deep);
+    outline: none;
+  }
+  .field::placeholder {
+    color: var(--color-ink-faint);
+    opacity: 0.7;
+  }
+  .field-invalid {
+    border-color: #9b2c1c;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* Motion is minimal by design, and switched off entirely on request. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
